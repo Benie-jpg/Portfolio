@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Portfolio de Bénicia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== MENU ===== -->
+  <header>
+    <nav>
+      <a class="logo" href="index.html"><span><em>BÉNICIA</em></span></a>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="competences.html">Compétences</a></li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="contact.html" class="actif">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2 class="apparition">Me contacter</h2>
+
+      <ul class="liens apparition delai-1">
+        <li><a href="mouissilabenicia@icloud.com">✉ E-mail</a></li>
+        <li><a href="https://wa.me/242064957322" target="_blank" rel="noopener">💬 WhatsApp</a></li>
+        <li><span class="info">📍 Pointe-Noire, CONGO</span></li>
+      </ul>
+
+      <!-- Formulaire purement visuel : aucun envoi de données -->
+      <form class="formulaire apparition delai-2" onsubmit="return false">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" placeholder="Ton nom">
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="ton@email.com">
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Ton message"></textarea>
+
+        <button type="button" class="bouton">Envoyer</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer>
+    <p>© 2026 Bénicia – Portfolio réalisé en HTML5 / CSS3</p>
+  </footer>
+
+</body>
+</html>

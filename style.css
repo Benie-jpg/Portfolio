@@ -1,0 +1,340 @@
+/* ==========================================================
+   style.css : le SEUL fichier CSS du portfolio
+   Plan : 1.Couleurs  2.Base  3.Menu  4.Boutons  5.Sections
+          6.Avatar  7.Animations  8.Accueil  9.A propos
+          10.Competences  11.Projets  12.Contact  13.Pied de page
+          14.Responsive (mobile)
+   ========================================================== */
+
+/* ---------- 1. COULEURS (change-les ici, ça change tout le site) ---------- */
+:root {
+  --emeraude: #047857;        /* vert émeraude principal */
+  --emeraude-vif: #10b981;    /* vert émeraude clair (décor) */
+  --emeraude-fonce: #064e3b;  /* vert très foncé (survols) */
+  --menthe: #d1fae5;          /* vert très pâle (fonds) */
+  --gris-fonce: #1f2937;      /* gris foncé (menu, pied de page, titres) */
+  --gris: #6b7280;            /* gris moyen (textes secondaires) */
+  --gris-clair: #e5e7eb;      /* gris clair (bordures, barres) */
+  --fond: #f4f6f5;            /* fond des pages */
+  --blanc: #ffffff;
+
+  --ombre: 0 6px 20px rgba(31, 41, 55, 0.12);
+  --rayon: 14px;
+
+  /* Icônes grises affichées tant que tu n'as pas mis tes photos */
+  --icone-avatar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='18' fill='%239ca3af'/%3E%3Cpath d='M14 92c0-20 16-34 36-34s36 14 36 34z' fill='%239ca3af'/%3E%3C/svg%3E");
+  --icone-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15' y='22' width='70' height='56' rx='6' fill='none' stroke='%239ca3af' stroke-width='5'/%3E%3Ccircle cx='36' cy='42' r='6' fill='%239ca3af'/%3E%3Cpath d='M20 72l22-22 14 14 10-10 14 18z' fill='%239ca3af'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. BASE ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--gris-fonce);
+  line-height: 1.6;
+}
+
+a { color: var(--emeraude); text-decoration: none; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+
+/* petit trait vert sous les titres h2 */
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 0.5rem;
+  background: var(--emeraude-vif);
+  border-radius: 4px;
+}
+
+/* ---------- 3. MENU ---------- */
+header {
+  background: var(--gris-fonce);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav {
+  max-width: 1000px;
+  margin: auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;          /* le menu passe à la ligne sur mobile */
+  gap: 0.5rem;
+}
+
+.logo { color: var(--blanc); font-weight: 700; font-size: 1.3rem; }
+.logo span { color: var(--emeraude-vif); }
+
+nav ul { list-style: none; display: flex; gap: 1.3rem; flex-wrap: wrap; }
+
+nav ul a {
+  color: #d1d5db;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+/* survol + page en cours */
+nav ul a:hover,
+nav ul a.actif { color: var(--blanc); border-color: var(--emeraude-vif); }
+
+/* ---------- 4. BOUTONS ---------- */
+.bouton {
+  display: inline-block;
+  background: var(--emeraude);
+  color: var(--blanc);
+  font-weight: 700;
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.bouton:hover {
+  background: var(--emeraude-fonce);
+  transform: scale(1.06);               /* léger zoom */
+  box-shadow: var(--ombre);
+}
+
+/* ---------- 5. SECTIONS ---------- */
+.section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 4rem 1.5rem;
+}
+
+/* ---------- 6. AVATAR (ta photo de profil) ----------
+   Pour mettre ta photo : mets un fichier "avatar.jpg" dans le même dossier que ce fichier.
+   Tant qu'il n'existe pas, une silhouette grise s'affiche à la place. */
+.avatar {
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 5px solid var(--blanc);
+  box-shadow: var(--ombre);
+  background:
+    url("avatar.jpg") center / cover no-repeat,   /* ta photo */
+    var(--icone-avatar) center / 65% no-repeat,             /* silhouette */
+    var(--menthe);                                          /* fond */
+  transition: transform 0.4s;
+}
+.avatar:hover { transform: scale(1.06) rotate(-3deg); }
+
+.avatar-petit { width: 120px; height: 120px; }
+
+/* ---------- 7. ANIMATIONS ---------- */
+@keyframes monter {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Un élément avec la classe "apparition" glisse vers le haut en fondu */
+.apparition {
+  opacity: 0;
+  animation: monter 0.8s ease forwards;
+}
+.delai-1 { animation-delay: 0.2s; }
+.delai-2 { animation-delay: 0.4s; }
+.delai-3 { animation-delay: 0.6s; }
+.delai-4 { animation-delay: 0.8s; }
+
+/* Respect des personnes qui désactivent les animations */
+@media (prefers-reduced-motion: reduce) {
+  .apparition { animation: none; opacity: 1; }
+  * { transition: none !important; }
+}
+
+/* ---------- 8. PAGE ACCUEIL ---------- */
+.hero-fond {
+  background: linear-gradient(135deg, var(--menthe), var(--fond));
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.hero-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.presentation { color: var(--gris); font-size: 1.2rem; }
+.hero h1 { font-size: 3.6rem; color: var(--emeraude); }
+.role { font-size: 1.6rem; font-weight: 600; }
+.slogan { color: var(--gris); max-width: 480px; margin-bottom: 1rem; }
+
+.hero .avatar { width: 240px; height: 240px; }
+
+/* ---------- 9. PAGE A PROPOS ---------- */
+.contenu { display: flex; gap: 2.5rem; align-items: center; }
+.texte p { margin-bottom: 1rem; max-width: 600px; }
+
+/* ---------- 10. PAGE COMPETENCES ---------- */
+.entete-page { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; }
+.entete-page h2 { margin-bottom: 0; }
+
+.barres { max-width: 600px; margin-top: 2rem; }
+.competence { margin-bottom: 1.2rem; }
+.competence span { font-weight: 600; }
+
+.barre {
+  background: var(--gris-clair);
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+
+.rempli {
+  height: 100%;
+  width: var(--niveau);               /* le niveau est écrit dans le HTML */
+  background: linear-gradient(90deg, var(--emeraude), var(--emeraude-vif));
+  border-radius: 999px;
+  animation: remplir 1.4s ease 0.6s backwards;   /* la barre se remplit */
+}
+@keyframes remplir { from { width: 0; } }
+
+.titre-soft { margin-top: 3rem; }
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.carte {
+  background: var(--blanc);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  border-radius: var(--rayon);
+  border-top: 4px solid var(--emeraude-vif);
+  box-shadow: var(--ombre);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.carte:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(31, 41, 55, 0.22);
+}
+
+/* ---------- 11. PAGE PROJETS ---------- */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.projet {
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  overflow: hidden;                   /* l'image épouse les coins arrondis */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.projet:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(31, 41, 55, 0.25);
+}
+
+/* Zone photo du projet : une icône grise s'affiche tant qu'il n'y a pas de photo */
+.projet-img {
+  height: 180px;
+  background-color: var(--gris-clair);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover, 30%;
+}
+/* Pour chaque projet : mets projet1.jpg, projet2.jpg... dans le même dossier que ce fichier */
+.p1 { background-image: url("projet1.jpg"), var(--icone-image); }
+.p2 { background-image: url("projet2.jpg"), var(--icone-image); }
+.p3 { background-image: url("projet3.jpg"), var(--icone-image); }
+.p4 { background-image: url("projet4.jpg"), var(--icone-image); }
+
+.projet-texte { padding: 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.techno { color: var(--gris); font-size: 0.9rem; }
+.projet-texte a { margin-top: auto; font-weight: 600; }
+.projet-texte a:hover { text-decoration: underline; }
+
+/* ---------- 12. PAGE CONTACT ---------- */
+.liens { list-style: none; display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+
+.liens a {
+  display: inline-block;
+  background: var(--blanc);
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: var(--ombre);
+  transition: transform 0.3s, background 0.3s, color 0.3s;
+}
+.liens a:hover { background: var(--emeraude); color: var(--blanc); transform: scale(1.08); }
+
+.liens .info {
+  display: inline-block;
+  background: var(--blanc);
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: var(--ombre);
+}
+
+.formulaire { display: flex; flex-direction: column; gap: 0.5rem; max-width: 520px; }
+.formulaire label { font-weight: 600; }
+
+.formulaire input,
+.formulaire textarea {
+  padding: 0.8rem;
+  border: 2px solid var(--gris-clair);
+  border-radius: 8px;
+  font: inherit;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.formulaire input:focus,
+.formulaire textarea:focus {
+  outline: none;
+  border-color: var(--emeraude-vif);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+
+.formulaire .bouton { margin-top: 1rem; border: none; cursor: pointer; align-self: flex-start; font-size: 1rem; }
+
+/* ---------- 13. PIED DE PAGE ---------- */
+footer {
+  background: var(--gris-fonce);
+  color: #d1d5db;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  border-top: 4px solid var(--emeraude-vif);
+}
+
+/* ---------- 14. RESPONSIVE (écrans de moins de 700px) ---------- */
+@media (max-width: 700px) {
+  h2 { font-size: 1.6rem; }
+  .section { padding: 2.5rem 1.2rem; }
+  nav { justify-content: center; }
+
+  /* Accueil : l'avatar passe au-dessus du texte */
+  .hero { flex-direction: column; padding-top: 2.5rem; padding-bottom: 3rem; text-align: center; }
+  .hero .avatar { order: -1; width: 180px; height: 180px; }
+  .hero-texte { align-items: center; }
+  .hero h1 { font-size: 2.4rem; }
+  .role { font-size: 1.3rem; }
+
+  /* A propos : avatar au-dessus du texte */
+  .contenu { flex-direction: column; text-align: center; }
+
+  /* Compétences : titre centré sous l'avatar */
+  .entete-page { flex-direction: column; text-align: center; }
+}
